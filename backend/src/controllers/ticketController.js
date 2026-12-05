@@ -65,3 +65,27 @@ export const createTicket = async (req, res) => {
     });
   }
 };
+
+export const getMyTickets = async (req, res) => {
+  try {
+    const tickets = await Ticket.find({
+      // Only tickets belonging to the user themselves and by last created as firs.
+      userId: req.user.userId,
+    }).sort({
+      createdAt: -1,
+    });
+
+    return res.status(200).json({
+      success: true,
+      count: tickets.length,
+      tickets,
+    });
+  } catch (error) {
+    console.error("Fetch tickets error:", error.message);
+
+    return res.status(500).json({
+      success: false,
+      message: "Server error while fetching tickets",
+    });
+  }
+};
