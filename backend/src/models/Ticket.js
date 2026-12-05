@@ -27,7 +27,7 @@ const ticketSchema = new mongoose.Schema(
       enum: ["Open", "In Progress", "Resolved"],
       default: "Open",
     },
-    userI: {
+    userId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: [true, "Ticket creator is required!"],
