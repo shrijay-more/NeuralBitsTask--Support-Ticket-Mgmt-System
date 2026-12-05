@@ -1,5 +1,6 @@
 import Ticket from "../models/Ticket.js";
 import mongoose from "mongoose";
+
 export const createTicket = async (req, res) => {
   try {
     const { title, description, priority } = req.body;
@@ -122,6 +123,96 @@ export const getTicketById = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Server error while fetching the ticket",
+    });
+  }
+};
+
+export const updateTicket = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { title, description, priority } = req.body;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid ticket id",
+      });
+    }
+
+    const ticket = await Ticket.findOne({
+      _id: id,
+      userId: req.user.userId,
+    });
+
+    if (!ticket) {
+      return res.status(404).json({
+        success: false,
+        message: "Ticket not found!",
+      });
+    }
+
+    if (ticket.status !== "Open") {
+      return res.status(400).json({
+        success: false,
+        message: "Only open tickets can be updated!",
+      });
+    }
+
+    if (title !== undefined) {
+      if (
+        typeof title !== "string" ||
+        title.trim().length < 3 ||
+        title.trim().length > 100
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Title must be between 3 and 100 characters",
+        });
+      }
+      ticket.title = title;
+    }
+
+    if (description !== undefined) {
+      if (
+        typeof description !== "string" ||
+        description.trim().length < 10 ||
+        description.trim().length > 2000
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Description must be between 10 and 2000 characters",
+        });
+      }
+
+      ticket.description = description.trim();
+    }
+
+    if (priority !== undefined) {
+      const allowedPriorities = ["Low", "Medium", "High"];
+
+      if (!allowedPriorities.includes(priority)) {
+        return res.status(400).json({
+          success: false,
+          message: "Priority must be Low, Medium or High",
+        });
+      }
+
+      ticket.priority = priority;
+    }
+
+    // save updates ticket
+    await ticket.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Ticket updated successfully",
+      ticket,
+    });
+  } catch (error) {
+    console.error("Update ticket error", error.message);
+    return res.status(500).json({
+      success: false,
+      message: "Server error while updating ticket",
     });
   }
 };
