@@ -1,6 +1,6 @@
 import Ticket from "../models/Ticket.js";
 
-const createTicket = async (req, res) => {
+export const createTicket = async (req, res) => {
   try {
     const { title, description, priority } = req.body;
 
