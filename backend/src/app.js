@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import authRoutes from './routes/authRoutes.js'
 import userRoutes from './routes/userRoutes.js'
+import ticekRoutes from './routes/ticketRoutes.js'
 
 const app = express();
 
@@ -20,6 +21,9 @@ app.use('/api/auth', authRoutes)
 
 // user Routes
 app.use('/api/users', userRoutes)
+
+// ticket routes
+app.use('/api/tickets', ticekRoutes)
 
 // Health check API
 app.get('/api/health', (req, res) => {
