@@ -216,3 +216,49 @@ export const updateTicket = async (req, res) => {
     });
   }
 };
+
+export const deleteTicket = async(req,res) =>{
+  try {
+    const {id} = req.params
+
+    if(!mongoose.Types.ObjectId.isValid(id)){
+      return res.status(400).json({
+        success:false,
+        message:'Invalid ticket Id'
+      })
+    }
+
+    const ticket = await Ticket.findOne({
+      _id:id,
+      userId:req.user.userId
+    })
+
+    if(!ticket){
+      return res.status(400).json({
+        success:false,
+        message:"ticket not found"
+      })
+    }
+
+    if(ticket.status !== 'Open'){
+      return res.status(400).json({
+        success:false,
+        message:'only open tickets can be deleted'
+      })
+    }
+
+    await ticket.deleteOne()
+
+    return res.status(200).json({
+      success:true,
+      message:'Ticket deleted successfully!'
+    })
+
+  } catch (error) {
+    console.error('Ticket Deletion error', error.message)
+    return res.status(500).json({
+      success:false,
+      message:'Server errow while deleting ticket'
+    })
+  }
+}
