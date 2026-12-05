@@ -217,48 +217,71 @@ export const updateTicket = async (req, res) => {
   }
 };
 
-export const deleteTicket = async(req,res) =>{
+export const deleteTicket = async (req, res) => {
   try {
-    const {id} = req.params
+    const { id } = req.params;
 
-    if(!mongoose.Types.ObjectId.isValid(id)){
+    if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
-        success:false,
-        message:'Invalid ticket Id'
-      })
+        success: false,
+        message: "Invalid ticket Id",
+      });
     }
 
     const ticket = await Ticket.findOne({
-      _id:id,
-      userId:req.user.userId
-    })
+      _id: id,
+      userId: req.user.userId,
+    });
 
-    if(!ticket){
+    if (!ticket) {
       return res.status(400).json({
-        success:false,
-        message:"ticket not found"
-      })
+        success: false,
+        message: "ticket not found",
+      });
     }
 
-    if(ticket.status !== 'Open'){
+    if (ticket.status !== "Open") {
       return res.status(400).json({
-        success:false,
-        message:'only open tickets can be deleted'
-      })
+        success: false,
+        message: "only open tickets can be deleted",
+      });
     }
 
-    await ticket.deleteOne()
+    await ticket.deleteOne();
 
     return res.status(200).json({
-      success:true,
-      message:'Ticket deleted successfully!'
-    })
-
+      success: true,
+      message: "Ticket deleted successfully!",
+    });
   } catch (error) {
-    console.error('Ticket Deletion error', error.message)
+    console.error("Ticket Deletion error", error.message);
     return res.status(500).json({
-      success:false,
-      message:'Server errow while deleting ticket'
-    })
+      success: false,
+      message: "Server errow while deleting ticket",
+    });
   }
-}
+};
+
+export const getAllTickets = async (req, res) => {
+  try {
+    // Our Ticket model stores the creator's MongoDB user ID in userId.
+    // .populate('userId', 'fullName email') replaces that ID with the creator's name and email. We don't expose their password.
+
+    const tickets = await Ticket.find()
+      .populate("userId", "fullName email")
+      .sort({ createdAt: -1 });
+
+    return res.status(200).json({
+      status: true,
+      count: tickets.length,
+      tickets,
+    });
+  } catch (error) {
+    console.error("Admin ticket fetch error", error.message);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch tickets",
+      error: error.message,
+    });
+  }
+};

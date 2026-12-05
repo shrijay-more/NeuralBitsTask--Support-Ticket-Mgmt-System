@@ -9,4 +9,6 @@ router.get('/', protect, getMyTickets)
 router.get('/:id', protect, getTicketById)
 router.put('/:id', protect, updateTicket)
 router.delete('/:id', protect, deleteTicket)
+
+
 export default router
