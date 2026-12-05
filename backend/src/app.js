@@ -1,5 +1,7 @@
 import express from 'express';
 import cors from 'cors';
+import authRoutes from './routes/authRoutes.js'
+import userRoutes from './routes/userRoutes.js'
 
 const app = express();
 
@@ -8,8 +10,16 @@ app.use(cors({
     origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173'
 }));
 
+
 // Parse incoming JSON requests
 app.use(express.json());
+
+
+// auth routes
+app.use('/api/auth', authRoutes)
+
+// user Routes
+app.use('/api/users', userRoutes)
 
 // Health check API
 app.get('/api/health', (req, res) => {
