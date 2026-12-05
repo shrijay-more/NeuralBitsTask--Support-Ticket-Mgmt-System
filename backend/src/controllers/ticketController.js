@@ -1,5 +1,5 @@
 import Ticket from "../models/Ticket.js";
-
+import mongoose from "mongoose";
 export const createTicket = async (req, res) => {
   try {
     const { title, description, priority } = req.body;
@@ -86,6 +86,42 @@ export const getMyTickets = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Server error while fetching tickets",
+    });
+  }
+};
+
+export const getTicketById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    // validate mongodb id
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid ticket id",
+      });
+    }
+
+    // find ticket with the help of ticket id and corresponding user
+    const ticket = await Ticket.findOne({
+      _id: id,
+      userId: req.user.userId,
+    });
+    if (!ticket) {
+      return res.status(404).json({
+        success: false,
+        message: "Ticket not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      ticket,
+    });
+  } catch (error) {
+    console.error("Fetch ticket eror", error.message);
+    return res.status(500).json({
+      success: false,
+      message: "Server error while fetching the ticket",
     });
   }
 };
