@@ -1,0 +1,67 @@
+import Ticket from "../models/Ticket.js";
+
+const createTicket = async (req, res) => {
+  try {
+    const { title, description, priority } = req.body;
+
+    if (!title || !description) {
+      return res.status(400).json({
+        success: false,
+        message: "All fields are required",
+      });
+    }
+
+    if (
+      typeof title !== "string" ||
+      title.trim().length < 3 ||
+      title.trim().length > 100
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Title must be between 3 and 100 characters",
+      });
+    }
+
+    if (
+      typeof description !== "string" ||
+      description.trim().length < 10 ||
+      description.trim().length > 2000
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Description must be between 10 and 2000 characters",
+      });
+    }
+
+    const allowedPriorities = ["Low", "Medium", "High"];
+
+    if (priority !== undefined && !allowedPriorities.includes(priority)) {
+      return res.status(400).json({
+        success: false,
+        message: "Priority must be Low, Medium or High",
+      });
+    }
+
+    const ticket = await Ticket.create({
+      title: title.trim(),
+      description: description.trim(),
+      priority: priority || "Medium",
+      // We are taking the user's ID from the verified JWT, not from the Postman request body.
+      // This prevents someone from creating a ticket on behalf of another user by changing the userId
+      userId: req.user.userId,
+    });
+
+    return res.status(201).json({
+      success: true,
+      message: "Ticket created successfully",
+      ticket,
+    });
+  } catch (error) {
+    console.error("Ticket creation error:", error.message);
+
+    return res.status(500).json({
+      success: false,
+      message: "Server error occured while creating ticket",
+    });
+  }
+};
