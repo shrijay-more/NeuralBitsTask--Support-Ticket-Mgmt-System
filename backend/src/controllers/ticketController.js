@@ -317,3 +317,49 @@ export const getAllTickets = async (req, res) => {
     });
   }
 };
+
+export const updateTicketStatus = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { status } = req.body;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid ticket id",
+      });
+    }
+    const allowedStatuses = ["Open", "In Progress", "Resolved"];
+
+    if (!allowedStatuses.includes(status) || !status) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide a valid ticket status",
+      });
+    }
+    const ticket = await Ticket.findById(id);
+
+    if (!ticket) {
+      return res.status(400).json({
+        status: false,
+        message: "Ticket not found",
+      });
+    }
+
+    ticket.status = status;
+    await ticket.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Ticket status updated successfully",
+      ticket,
+    });
+    
+  } catch (error) {
+    console.error("Ticket Status update error:", error.message);
+    return res.status(500).json({
+      status: false,
+      message: "Server error while updating the ticket status",
+    });
+  }
+};
