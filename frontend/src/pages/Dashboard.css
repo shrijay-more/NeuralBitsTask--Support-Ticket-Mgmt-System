@@ -306,3 +306,24 @@
 }
 
 
+
+.ticket-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.delete-ticket-button {
+    padding: 12px 20px;
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.delete-ticket-button:hover {
+    background-color: #b91c1c;
+}

@@ -25,7 +25,7 @@ function Login() {
       localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify(user));
 
-      alert("Login Successful!");
+      // alert("Login Successful!");
 
       if (user.role === "Admin") {
         navigate("/admin");
