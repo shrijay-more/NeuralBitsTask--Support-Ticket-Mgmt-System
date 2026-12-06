@@ -267,12 +267,34 @@ export const getAllTickets = async (req, res) => {
     // Our Ticket model stores the creator's MongoDB user ID in userId.
     // .populate('userId', 'fullName email') replaces that ID with the creator's name and email. We don't expose their password.
 
-    const tickets = await Ticket.find()
-      .populate("userId", "fullName email")
-      .sort({ createdAt: -1 });
+    const { status, priority } = req.query;
+    const filter = {};
+    if (status) {
+      const allowedStatuses = ["Open", "In Progress", "Resolved"];
+      if (!allowedStatuses.includes(status)) {
+        return res.status(400).json({
+          status: false,
+          message: "Invalid Status value",
+        });
+      }
+      filter.status = status;
+    }
+
+    if (priority) {
+      const allowedPriorities = ["Low", "Medium", "High"];
+      if (!allowedPriorities.includes(priority)) {
+        return res.status(400).json({
+          status: false,
+          message: "Invalid Priority Value",
+        });
+      }
+      filter.priority = priority;
+    }
+
+    const tickets = await Ticket.find(filter).populate("userId", "fullName email").sort({ createdAt: -1 });
 
     return res.status(200).json({
-      status: true,
+      success: true,
       count: tickets.length,
       tickets,
     });
