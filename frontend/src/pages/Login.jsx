@@ -1,18 +1,43 @@
-import { useState } from "react";
+import {useState } from "react";
 import "./Login.css";
 import { Link } from "react-router-dom";
+import API from "../services/api.js";
+import { useNavigate } from "react-router-dom";
+
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    try {
+      const response = await API.post("/auth/login", {
+        email,
+        password,
+      });
 
-    console.log({
-      email,
-      password,
-    });
+      const { token, user } = response.data;
+      console.log("token", token);
+      console.log("user", JSON.stringify(user));
+
+      localStorage.setItem("token", token);
+      localStorage.setItem("user", JSON.stringify(user));
+
+      alert("Login Successful!");
+
+      if (user.role === "Admin") {
+        navigate("/admin");
+      } else {
+        navigate("/dashboard");
+      }
+    } catch (error) {
+      alert(
+        error.response?.data?.message ||
+          "Login failed. Please check your credentials.",
+      );
+    }
   };
 
   return (
