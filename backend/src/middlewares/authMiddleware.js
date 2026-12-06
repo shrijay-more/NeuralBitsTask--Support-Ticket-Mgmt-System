@@ -1,8 +1,9 @@
 
 import jwt from 'jsonwebtoken';
+import User from '../models/User.js';
 
 // Verify whether the user has a valid JWT
-const protect = (req, res, next) => {
+const protect = async (req, res, next) => {
     try {
         const authHeader = req.headers.authorization;
 
@@ -25,6 +26,14 @@ const protect = (req, res, next) => {
             token,
             process.env.JWT_SECRET
         );
+
+        const user = await User.findById(decoded.userId);
+        if (!user || decoded.tokenVersion !== user.tokenVersion) {
+            return res.status(401).json({
+                success: false,
+                message: 'Invalid or expired token'
+            });
+        }
 
         // Attach logged-in user's information
         req.user = decoded;

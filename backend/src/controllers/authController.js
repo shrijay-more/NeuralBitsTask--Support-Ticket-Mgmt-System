@@ -12,6 +12,7 @@ const generateToken = (user) => {
     {
       userId: user._id,
       role: user.role,
+      tokenVersion: user.tokenVersion,
     },
     process.env.JWT_SECRET,
     {
@@ -105,79 +106,104 @@ export const registerUser = async (req, res) => {
       success: false,
       message: "Server error during registration",
     });
-
   }
 };
 
+export const loginUser = async (req, res) => {
+  try {
+    const { email, password } = req.body;
 
-export const loginUser = async (req,res)=>{
-  try{
-    const {email,password} = req.body
-    
-    if (!email || !password){
+    if (!email || !password) {
       return res.status(400).json({
-        success:false,
-        message:'Email and password are required!'
-      })
+        success: false,
+        message: "Email and password are required!",
+      });
     }
 
-    if(!isValidEmail(email) || typeof email !== 'string'){
+    if (!isValidEmail(email) || typeof email !== "string") {
       return res.status(400).json({
-        success:false,
-        message:'Please provide a valid email address!'
-      })
+        success: false,
+        message: "Please provide a valid email address!",
+      });
     }
 
-    if(typeof password !== 'string'){
+    if (typeof password !== "string") {
       return res.status(400).json({
-        success:false,
-        message:'Password must be valid characters'
-      })
+        success: false,
+        message: "Password must be valid characters",
+      });
     }
 
     const normalizedEmail = email.trim().toLowerCase();
-    
+
     // find user and include password hash
     const user = await User.findOne({
-      email:normalizedEmail
-    }).select('+password')
+      email: normalizedEmail,
+    }).select("+password");
 
-    if(!user){
+    if (!user) {
       return res.status(401).json({
-        success:false,
-        message:'Invalid email or password'
-      })
+        success: false,
+        message: "Invalid email or password",
+      });
     }
 
-    const isPasswordValid = await bcrypt.compare(password, user.password)
+    const isPasswordValid = await bcrypt.compare(password, user.password);
 
-    if(!isPasswordValid){
+    if (!isPasswordValid) {
       return res.status(401).json({
-        success:false,
-        message:'Inavlid Password'
-      })
+        success: false,
+        message: "Inavlid Password",
+      });
     }
 
     const token = generateToken(user);
 
     return res.status(200).json({
-      success:true,
-      message:'login successful!',
+      success: true,
+      message: "login successful!",
       token,
-      user:{
-        id:user._id,
-        fullName:user.fullName,
-        password:user.password,
-        email:user.email,
-        role:user.role
-      }
-    })
-  }catch(error){
-    console.error('Login error:', error.message)
+      user: {
+        id: user._id,
+        fullName: user.fullName,
+        password: user.password,
+        email: user.email,
+        role: user.role,
+      },
+    });
+  } catch (error) {
+    console.error("Login error:", error.message);
 
     return res.status(500).json({
-      success:false,
-      message:'Server error during login!'
-    })
+      success: false,
+      message: "Server error during login!",
+    });
   }
-}
+};
+
+export const logoutUser = async (req, res) => {
+  try {
+    const user = await User.findById(req.user.userId);
+    if (!user) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid user",
+      });
+    }
+
+    user.tokenVersion += 1;
+    await user.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Logged out successfully",
+    });
+    
+  } catch (error) {
+    console.error("logout error:", error.message);
+    return res.status(500).json({
+      success: false,
+      message: "Sever error while logging out",
+    });
+  }
+};
