@@ -1,9 +1,9 @@
-
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import API from "../services/api";
 import "./Dashboard.css";
 import "./TicketDetails.css"
+
 function TicketDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -30,7 +30,6 @@ function TicketDetails() {
         let data;
 
         if (isAdmin) {
-          // Admins can view tickets created by all users.
           const response = await API.get("/admin/tickets", {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -38,7 +37,6 @@ function TicketDetails() {
           });
 
           const tickets = response.data.tickets || response.data;
-
           data = tickets.find((item) => item._id === id);
 
           if (!data) {
@@ -46,7 +44,6 @@ function TicketDetails() {
             return;
           }
         } else {
-          // Regular users can only view their own tickets.
           const response = await API.get(`/tickets/${id}`, {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -321,23 +318,26 @@ function TicketDetails() {
                 </button>
               </div>
             ) : (
-              ticket.status === "Open" && (
-                <div className="ticket-actions">
+              <div className="ticket-actions">
+                {ticket.status === "Open" && (
                   <button
                     className="submit-ticket-button"
                     onClick={() => setIsEditing(true)}
                   >
                     Edit Ticket
                   </button>
+                )}
 
+                {(ticket.status === "Open" ||
+                  ticket.status === "Resolved") && (
                   <button
                     className="delete-ticket-button"
                     onClick={handleDelete}
                   >
                     Delete Ticket
                   </button>
-                </div>
-              )
+                )}
+              </div>
             )}
 
             {error && <p className="error-message">{error}</p>}
@@ -349,3 +349,5 @@ function TicketDetails() {
 }
 
 export default TicketDetails;
+
+

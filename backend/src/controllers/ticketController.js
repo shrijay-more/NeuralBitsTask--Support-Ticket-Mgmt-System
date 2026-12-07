@@ -217,6 +217,7 @@ export const updateTicket = async (req, res) => {
   }
 };
 
+
 export const deleteTicket = async (req, res) => {
   try {
     const { id } = req.params;
@@ -224,7 +225,7 @@ export const deleteTicket = async (req, res) => {
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
         success: false,
-        message: "Invalid ticket Id",
+        message: "Invalid ticket ID",
       });
     }
 
@@ -234,16 +235,16 @@ export const deleteTicket = async (req, res) => {
     });
 
     if (!ticket) {
-      return res.status(400).json({
+      return res.status(404).json({
         success: false,
-        message: "ticket not found",
+        message: "Ticket not found",
       });
     }
 
-    if (ticket.status !== "Open") {
+    if (!["Open", "Resolved"].includes(ticket.status)) {
       return res.status(400).json({
         success: false,
-        message: "only open tickets can be deleted",
+        message: "Only open or resolved tickets can be deleted",
       });
     }
 
@@ -254,13 +255,15 @@ export const deleteTicket = async (req, res) => {
       message: "Ticket deleted successfully!",
     });
   } catch (error) {
-    console.error("Ticket Deletion error", error.message);
+    console.error("Ticket deletion error:", error.message);
+
     return res.status(500).json({
       success: false,
-      message: "Server errow while deleting ticket",
+      message: "Server error while deleting ticket",
     });
   }
 };
+
 
 export const getAllTickets = async (req, res) => {
   try {
