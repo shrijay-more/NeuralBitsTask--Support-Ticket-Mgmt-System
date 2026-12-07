@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import API from "../services/api";
 import { useNavigate } from "react-router-dom";
+import './TicketList.css'
 
 function TicketList() {
   const [tickets, setTickets] = useState([]);

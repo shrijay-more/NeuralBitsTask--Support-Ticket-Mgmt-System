@@ -1,6 +1,6 @@
-
 import { useState } from 'react';
 import API from '../services/api';
+import './CreateTicket.css'
 
 function CreateTicket({ onTicketCreated }) {
     const [title, setTitle] = useState('');
