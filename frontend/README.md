@@ -15,7 +15,6 @@ The React Compiler is not enabled on this template because of its impact on dev 
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
 
-
 # Support Ticket Management System – Frontend
 
 A responsive web application built with React that allows users to create and manage support tickets while providing administrators with tools to monitor and manage all submitted tickets.
@@ -64,45 +63,6 @@ The frontend communicates with a Node.js and Express.js backend through REST API
 - Reusable React components.
 - Organized, component-wise CSS files.
 
-## Project Structure
-
-```text
-frontend/
-├── public/
-├── src/
-│   ├── components/
-│   │   ├── AdminTicketList.jsx
-│   │   ├── AdminTicketList.css
-│   │   ├── CreateTicket.jsx
-│   │   ├── CreateTicket.css
-│   │   ├── TicketList.jsx
-│   │   └── TicketList.css
-│   │
-│   ├── pages/
-│   │   ├── Login.jsx
-│   │   ├── Login.css
-│   │   ├── Register.jsx
-│   │   ├── UserDashboard.jsx
-│   │   ├── AdminDashboard.jsx
-│   │   ├── TicketDetails.jsx
-│   │   ├── Dashboard.css
-│   │   └── TicketDetails.css
-│   │
-│   ├── services/
-│   │   └── api.js
-│   │
-│   ├── App.jsx
-│   ├── App.css
-│   ├── index.css
-│   └── main.jsx
-│
-├── index.html
-├── package.json
-└── vite.config.js
-```
-
-*Note: Update the structure above if your final folder or file names differ.*
-
 ## Installation and Setup
 
 ### Prerequisites
@@ -117,27 +77,19 @@ The backend server and MongoDB Atlas connection must also be configured and runn
 
 ### 1. Clone the Repository
 
-```bash
 git clone https://github.com/shrijay-more/NeuralBitsTask--Support-Ticket-Mgmt-System.git
-```
 
 ### 2. Navigate to the Frontend Directory
 
-```bash
 cd NeuralBitsTask--Support-Ticket-Mgmt-System/frontend
-```
 
 ### 3. Install Dependencies
 
-```bash
 npm install
-```
 
 ### 4. Start the Development Server
 
-```bash
 npm run dev
-```
 
 The frontend application will be available at:
 
@@ -153,38 +105,33 @@ The API configuration is maintained in:
 
 Current development configuration:
 
-```javascript
 import axios from 'axios';
 
 const API = axios.create({
-  baseURL: 'http://localhost:5000/api',
-  headers: {
-    'Content-Type': 'application/json'
-  }
+baseURL: 'http://localhost:5000/api',
+headers: {
+'Content-Type': 'application/json'
+}
 });
 
 export default API;
-```
 
 Make sure the backend server is running on port `5000` before using the frontend.
 
 ## Available Scripts
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Starts the development server |
-| `npm run build` | Creates a production build |
-| `npm run preview` | Previews the production build |
+Command Description
+
+`npm run dev` : Starts the development server
+`npm run build`: Creates a production build |
 
 ## Application Routes
 
-| Route | Description |
-|---|---|
-| `/` | Login page |
-| `/register` | User registration page |
-| `/dashboard` | User dashboard |
-| `/admin` | Admin dashboard |
-| `/tickets/:id` | Ticket details page |
+`/` : Login page
+`/register` : User registration page
+`/dashboard` : User dashboard
+`/admin` : Admin dashboard
+`/tickets/:id` : Ticket details page
 
 ## Authentication
 
@@ -197,15 +144,6 @@ Make sure the backend server is running on port `5000` before using the frontend
 
 Backend authorization and permission checks are enforced by the server.
 
-## Production Build
-
-To create an optimized production build:
-
-```bash
-npm run build
-```
-
-The generated production files will be available in the `dist/` directory.
 
 ## Future Improvements
 
@@ -215,6 +153,3 @@ The generated production files will be available in the `dist/` directory.
 - Improve user notifications and feedback messages.
 - Deploy the frontend and backend to production hosting platforms.
 
-## Author
-
-Developed as part of the Support Ticket Management System project.

@@ -8,14 +8,14 @@ The backend provides authentication, role-based authorization, ticket management
 
 Technology : Purpose 
 
-| Node.js | JavaScript runtime |
-| Express.js | Backend framework |
-| MongoDB Atlas | Cloud database |
-| Mongoose | MongoDB object modeling |
-| bcryptjs | Password hashing |
-| JSON Web Token (JWT) | Authentication |
-| dotenv | Environment variable management |
-| CORS | Frontend-backend communication |
+ Node.js              : JavaScript runtime 
+ Express.js           : Backend framework 
+ MongoDB Atlas        : Cloud database 
+ Mongoose             : MongoDB object modeling 
+ bcryptjs             : Password hashing 
+ JSON Web Token (JWT) : Authentication 
+ dotenv               : Environment variable management 
+ CORS                 : Frontend-backend communication 
 
 ## 2. Features
 
@@ -51,47 +51,8 @@ Technology : Purpose
 - Server-side input validation.
 - Users cannot access or modify other users' tickets.
 
-## 3. Project Structure
 
-```text
-backend/
-│
-├── src/
-│   ├── config/
-│   │   └── db.js
-│   │
-│   ├── controllers/
-│   │   ├── authController.js
-│   │   ├── userController.js
-│   │   └── ticketController.js
-│   │
-│   ├── middleware/
-│   │   ├── authMiddleware.js
-│   │   └── adminMiddleware.js
-│   │
-│   ├── models/
-│   │   ├── User.js
-│   │   └── Ticket.js
-│   │
-│   ├── routes/
-│   │   ├── authRoutes.js
-│   │   ├── userRoutes.js
-│   │   ├── ticketRoutes.js
-│   │   └── adminRoutes.js
-│   │
-│   ├── scripts/
-│   │   └── seedAdmin.js
-│   │
-│   ├── app.js
-│   └── server.js
-│
-├── .env
-├── .env.example
-├── .gitignore
-├── package.json
-└── README.md
-
-## 4. Installation and Setup
+## 3. Installation and Setup
 
 ### Prerequisites
 
@@ -130,8 +91,6 @@ ADMIN_PASSWORD=your_admin_password
 
 Replace the placeholder values with your own configuration.
 
-**Important:** Never commit your actual `.env` file or expose database credentials and JWT secrets.
-
 ### Step 5: Create the Admin account
 
 Run the following command:
@@ -157,78 +116,66 @@ Health check:
 
 `GET http://localhost:5000/api/health`
 
-## 5. API Endpoints
+## 7. API Endpoints
 
 Base URL: `http://localhost:5000`
 
 ### Authentication APIs
 
-| Method | Endpoint | Description | Access |
-| POST | `/api/auth/register` | Register a new user | Public |
-| POST | `/api/auth/login` | Login user | Public |
-| POST | `/api/auth/logout` | Logout user | Authenticated |
+ POST   `/api/auth/register`  Register a new user   
+ POST   `/api/auth/login`     Login user           
+ POST   `/api/auth/logout`    Logout user       
 
 ### User APIs
 
-| Method | Endpoint | Description | Access |
-
-| GET | `/api/users/profile` | Get logged-in user's profile | User/Admin |
+GET `/api/users/profile` Get logged-in user's profile  
 
 ### Ticket APIs
 
-| Method | Endpoint | Description | Access |
-
-| POST | `/api/tickets` | Create a ticket | Authenticated |
-| GET | `/api/tickets` | Get own tickets | Authenticated |
-| GET | `/api/tickets/:id` | Get ticket by ID | Owner |
-| PUT | `/api/tickets/:id` | Update own open ticket | Owner |
-| DELETE | `/api/tickets/:id` | Delete own open ticket | Owner |
+ POST   `/api/tickets`      Create a ticket   
+ GET    `/api/tickets`      Get own tickets   
+ GET    `/api/tickets/:id`  Get ticket by ID   
+ PUT    `/api/tickets/:id`  Update own open ticket    
+ DELETE `/api/tickets/:id`  Delete own open ticket 
 
 ### Admin APIs
 
-| Method | Endpoint | Description | Access |
-
-| GET | `/api/admin/tickets` | View all tickets | Admin |
-| GET | `/api/admin/tickets?status=Open` | Filter by status | Admin |
-| GET | `/api/admin/tickets?priority=High` | Filter by priority | Admin |
-| GET | `/api/admin/tickets?search=login` | Search by title | Admin |
-| PATCH | `/api/admin/tickets/:id/status` | Update ticket status | Admin |
+ GET     `/api/admin/tickets`                View all tickets 
+ GET     `/api/admin/tickets?status=Open`    Filter by status 
+ GET     `/api/admin/tickets?priority=High`  Filter by priority 
+ GET     `/api/admin/tickets?search=login`   Search by title 
+ PATCH   `/api/admin/tickets/:id/status`     Update ticket status
 
 Multiple filters can be combined:
 
 GET /api/admin/tickets?status=Open&priority=High&search=login
 
-## 6. Database Models
+## 8. Database Models
 
 ### User Model
 
-| Field | Type | Description |
-
-| fullName | String | User's full name |
-| email | String | Unique email address |
-| password | String | Hashed password |
-| role | String | User or Admin |
-| tokenVersion | Number | Used for JWT invalidation |
-| createdAt | Date | Account creation timestamp |
-| updatedAt | Date | Last update timestamp |
+ fullName     : String  User's full name 
+ email        : String  Unique email address 
+ password     : String  Hashed password 
+ role         : String  User or Admin 
+ tokenVersion : Number  Used for JWT invalidation 
+ createdAt    : Date    Account creation timestamp 
+ updatedAt    : Date    Last update timestamp 
 
 ### Ticket Model
 
-| Field | Type | Description |
-
-| title | String | Ticket title |
-| description | String | Ticket description |
-| priority | String | Low, Medium or High |
-| status | String | Open, In Progress or Resolved |
-| userId | ObjectId | Reference to ticket creator |
-| createdAt | Date | Ticket creation timestamp |
-| updatedAt | Date | Last update timestamp |
+ descrption : String     Ticket description 
+ priority   : String     Low, Medium or High 
+ status     : String     Open, In Progress or Resolved 
+ userId     : ObjectId   Reference to ticket creator 
+ createdAt  : Date       Ticket creation timestamp 
+ updatedAt  : Date       Last update timestamp 
 
 Default ticket status: `Open`
 
 Default ticket priority: `Medium`
 
-## 7. Authentication and Authorization
+## 9. Authentication and Authorization
 
 The application uses JWT-based authentication.
 
@@ -242,7 +189,7 @@ Ticket ownership is verified on the server to prevent users from accessing or mo
 
 Logout increments the user's token version, invalidating previously issued tokens.
 
-## 8. Ticket Status and Priority
+## 10. Ticket Status and Priority
 
 ### Status
 
@@ -280,11 +227,8 @@ Testing covers:
 
 ## 10. NPM Scripts
 
-| Command | Description |
-
-| `npm run dev` | Start development server with Nodemon |
-| `npm start` | Start production server |
-| `npm run seed:admin` | Create the administrator account |
+`npm run dev` : Start development server with Nodemon 
+`npm run seed:admin` : Create the administrator account 
 
 ## 11. Future Improvements
 
@@ -295,7 +239,6 @@ Potential enhancements include:
 - Ticket activity history.
 - Email notifications.
 - Password reset functionality.
-
 
 **Project:** Support Ticket Management System  
 **Backend:** Node.js, Express.js and MongoDB  
