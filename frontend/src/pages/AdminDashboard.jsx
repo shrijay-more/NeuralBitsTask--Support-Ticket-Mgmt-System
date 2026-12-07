@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import './Dashboard.css';
-import AdminTicketList from '../components/AdminTicketlist.jsx';
+import AdminTicketList from '../components/AdminTicketList.jsx';
 
 function AdminDashboard() {
     const [activeTab, setActiveTab] = useState('All Tickets');
